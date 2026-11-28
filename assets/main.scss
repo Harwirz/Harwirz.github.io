@@ -93,6 +93,10 @@ img { max-width: 100%; height: auto; }
 .prose table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: 14px; margin-bottom: 1em; }
 .prose th, .prose td { padding: 6px 10px; border: 1px solid #555; text-align: left; }
 .prose hr { border: 0; border-top: 1px solid var(--line); margin: 1.5em 0; }
+.prose .math-display { margin: 1.15em 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+.prose .katex-display { margin: 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+.prose .katex { font-size: 1.04em; color: var(--text); }
+.prose blockquote .katex { color: inherit; }
 .post-pagination { display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid var(--line); margin-top: 26px; padding-top: 14px; font-size: 13px; }
 .post-pagination > a { min-width: 0; overflow-wrap: anywhere; }
 .post-pagination small { display: block; color: var(--muted); font-size: 12px; }
