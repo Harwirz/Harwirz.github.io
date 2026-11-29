@@ -87,64 +87,26 @@ $$
 
 之前第 3 节证明 Dirichlet 问题唯一性时缺的课，现在得补上。这两个性质长的不得了，只能说不得不学调和分析了。
 
-**引理 5.1（调和函数的平均值性质）.** 设 $\Omega \subset \mathbb{R}^2$ 为开集，$v \in C^2(\Omega)$ 在 $\Omega$ 内调和（即 $\Delta v = \partial_{xx} v + \partial_{yy} v = 0$）。若闭圆盘 $\overline{D}(z_0, R) = \{z \in \mathbb{R}^2 : |z - z_0| \le R\} \subset \Omega$（$R > 0$），则 $v$ 在圆心处的值等于它在圆周与圆盘上的平均值：
+**定理 5.1.** 平均值性质： $(0\lt r\leq R)$ 圆周 $\partial Br: A(r)=\frac{1}{2\pi}\int_0^{2\pi}u(r,\theta)d\theta$。
+
+**证明.**
 
 $$
-v(z_0) = \frac{1}{2\pi}\int_0^{2\pi} v(z_0 + R e^{i\phi})\,\mathrm{d}\phi = \frac{1}{\pi R^2}\iint_{D(z_0, R)} v(x, y)\,\mathrm{d}x\,\mathrm{d}y.
+A'(r)=\frac{1}{2\pi}\int_0^{2\pi} \frac{\partial u}{\partial r}d\theta
+=\frac{1}{2\pi r}\int_0^{2\pi} \nabla u\cdot \hat{n} ds \xlongequal[\hat{n}\text{是径向单位向量}]{Gauss} \frac{1}{2\pi r}\int_0^{2\pi} \Delta u dxdy = 0
 $$
 
-**证明.** 对 $r \in (0, R]$，记 $w(r, \phi) = v(z_0 + r e^{i\phi})$，定义圆周平均函数
+故， $lim_{r\to 0}A(r) = Const = \frac{1}{2\pi}\int_0^{2\pi} u(0)d\theta = u(0)$ 。由此证毕。$\square$
+
+**定理 5.2.** 最大值定理： 最值在区域 $\Omega$ 的边界 $\partial \Omega$上取到
+
+**证明.** 反证法，先假设在内部 $x_0$ 取到最(大)值M，则 $A=\{ x\in \Omega | u(x) = M\}$，由于函数连续，该集合是相对闭集。利用平均值定理，任意内部点可以找到一个半径 $r$ 的小圆盘不超出区域 
 
 $$
-\Phi(r) = \frac{1}{2\pi}\int_0^{2\pi} w(r, \phi)\,\mathrm{d}\phi.
+M = u(x_0) = \frac{1}{2\pi r}\int_0^{2\pi} u(x)dx \leq max{u(x) | \text{小圆盘上所有点}}
 $$
 
-因为 $v \in C^2(\Omega)$ 且闭圆盘 $\overline{D}(z_0, R) \subset \Omega$，在 $(0, R] \times [0, 2\pi]$ 上二阶偏导连续有界，可在积分号下对 $r$ 求导。将极坐标下的拉普拉斯方程
-
-$$
-\Delta v = \partial_{rr} w + \frac{1}{r}\partial_r w + \frac{1}{r^2}\partial_{\phi\phi} w = \frac{1}{r}\partial_r(r\,\partial_r w) + \frac{1}{r^2}\partial_{\phi\phi} w = 0
-$$
-
-两边乘以 $r$ 后关于 $\phi \in [0, 2\pi]$ 积分，得
-
-$$
-\frac{\mathrm{d}}{\mathrm{d}r}\big(r\Phi'(r)\big) = \frac{1}{2\pi}\int_0^{2\pi} \partial_r(r\,\partial_r w)\,\mathrm{d}\phi = -\frac{1}{2\pi r}\int_0^{2\pi} \partial_{\phi\phi} w(r, \phi)\,\mathrm{d}\phi = -\frac{1}{2\pi r}\Big[\partial_\phi w(r, \phi)\Big]_0^{2\pi} = 0,
-$$
-
-其中最后一个等号来自 $\partial_\phi w$ 关于 $\phi$ 以 $2\pi$ 为周期。因此存在常数 $C$ 使 $r\Phi'(r) \equiv C$ 对所有 $r \in (0, R]$ 成立。
-
-另一方面，在紧圆盘 $\overline{D}(z_0, R)$ 上 $|\nabla v| \le M$，故 $|\partial_r w(r, \phi)| = |\nabla v(z_0 + r e^{i\phi}) \cdot (\cos\phi, \sin\phi)| \le M$，从而 $|\Phi'(r)| \le M$ 一致有界。令 $r \downarrow 0$ 即得 $|C| = \lim_{r \downarrow 0} |r\Phi'(r)| = 0$，于是 $\Phi'(r) \equiv 0$，$\Phi(r)$ 在 $(0, R]$ 上恒为常数。再由 $v$ 在 $z_0$ 处的连续性，$\lim_{r \downarrow 0} \Phi(r) = v(z_0)$，故对所有 $r \in (0, R]$ 均有 $\Phi(r) = v(z_0)$。
-
-取 $r = R$ 即得圆周平均值公式。将 $2\pi r\Phi(r) = 2\pi r v(z_0)$ 对 $r \in [0, R]$ 积分，立刻得到圆盘面积平均值公式：
-
-$$
-\iint_{D(z_0, R)} v(x, y)\,\mathrm{d}x\,\mathrm{d}y = \int_0^R \left(\int_0^{2\pi} v(z_0 + r e^{i\phi})\,\mathrm{d}\phi\right) r\,\mathrm{d}r = \int_0^R 2\pi r v(z_0)\,\mathrm{d}r = \pi R^2 v(z_0).
-$$
-
-$\square$
-
-**引理 5.2（调和函数的最大值原理）.** 设 $\Omega \subset \mathbb{R}^2$ 为连通开集，$v \in C^2(\Omega)$ 为实值调和函数。
-
-1. **强最大值原理**：若 $v$ 在某个内点 $z_0 \in \Omega$ 达到全局最大值 $M = \sup_\Omega v$，则 $v \equiv M$ 在整个 $\Omega$ 上恒为常数。
-2. **弱最大值原理**：进一步设 $\Omega$ 有界且 $v \in C(\overline{\Omega})$，则 $v$ 在闭区域 $\overline{\Omega}$ 上的最大值必在边界 $\partial\Omega$ 上取得：
-
-   $$
-   \max_{z \in \overline{\Omega}} v(z) = \max_{z \in \partial\Omega} v(z).
-   $$
-
-   将结论用于 $-v$，同样得到最小值也在边界 $\partial\Omega$ 上取得。
-
-**证明.** (1) 记 $E = \{z \in \Omega : v(z) = M\}$。依假设 $z_0 \in E$，故 $E$ 非空。由于 $v$ 在 $\Omega$ 上连续，单点集 $\{M\}$ 为闭集，所以 $E = v^{-1}(\{M\})$ 在 $\Omega$ 中相对闭。
-
-下证 $E$ 是开集。任取 $z_1 \in E$，因 $\Omega$ 开，存在 $R > 0$ 使闭圆盘 $\overline{D}(z_1, R) \subset \Omega$。在 $D(z_1, R)$ 上恒有 $M - v(z) \ge 0$；由引理 5.1 的圆盘面积平均值公式，
-
-$$
-\frac{1}{\pi R^2}\iint_{D(z_1, R)} \big(M - v(x, y)\big)\,\mathrm{d}x\,\mathrm{d}y = M - v(z_1) = 0.
-$$
-
-因为被积函数 $M - v$ 在 $D(z_1, R)$ 上连续且非负，积分为零迫使 $M - v \equiv 0$ 在 $D(z_1, R)$ 上处处成立（若在某点严格为正，由连续性必在其某个小邻域内有正下界，从而积分严格为正，矛盾）。因此 $D(z_1, R) \subset E$，$E$ 为开集。由 $\Omega$ 的连通性，非空且既开又相对闭的 $E$ 只能等于 $\Omega$，即 $v \equiv M$。
-
-(2) 若 $\Omega$ 有界且 $v \in C(\overline{\Omega})$，由紧性 $v$ 在 $\overline{\Omega}$ 上必于某点 $z_* \in \overline{\Omega}$ 取到最大值 $M$。若 $z_* \in \partial\Omega$，结论已成立；若 $z_* \in \Omega$，由 (1) 知 $v \equiv M$ 于 $\Omega$，再由 $v$ 在 $\overline{\Omega}$ 上的连续性得 $v \equiv M$ 于 $\overline{\Omega}$，边界 $\partial\Omega$ 上同样取到最大值 $M$。$\square$
+所以圆盘上所有点都一定取到 $M$ 的定值， 故最大值集合也是相对开集，如果不是空集，那就是整个区域都取 $M$ ，由此强最大值证毕。如果函数连续地发展到边界上， $\bar{\Omega}$ 是紧集，由连续可知能取到最大值。结合强最大值，显然所有最值都在边界上取到。对于极小值，只需要取负号然后运用最大值定理即可。$\square$
 
 ---
 
