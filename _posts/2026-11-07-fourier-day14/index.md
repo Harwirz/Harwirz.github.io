@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "傅里叶分析笔记（Tag 14）：从直线进入高维空间"
-date: 2026-11-07 20:00:00 +0800
+date: 2026-11-07 19:00:00 +0800
 categories: [笔记]
 tags: [远征埃及]
 math: true
