@@ -1,5 +1,5 @@
 title: "搞搞新意思"
-description: "记录学习、阅读与思考。一个慢慢生长的个人网站。"
+description: "搞搞新意思的文字工厂。"
 author: Harwirz
 url: "https://harwirz.github.io"
 baseurl: ""
@@ -12,7 +12,7 @@ excerpt_separator: "<!--more-->"
 
 profile:
   avatar: /assets/images/avatar.jpg
-  greeting: "你好，欢迎来坐坐。"
+  greeting: "你好，欢迎来到「搞搞新意思」。"
   github: https://github.com/Harwirz
 
 category_order:
