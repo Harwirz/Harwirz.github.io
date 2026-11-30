@@ -12,7 +12,7 @@ excerpt_separator: "<!--more-->"
 
 profile:
   avatar: /assets/images/avatar.jpg
-  greeting: "你好，欢迎来到「搞搞新意思」。"
+  greeting: "你好，欢迎来到「搞搞新意思」"
   github: https://github.com/Harwirz
 
 category_order:
